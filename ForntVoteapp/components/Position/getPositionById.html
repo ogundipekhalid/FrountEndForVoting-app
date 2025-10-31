@@ -1,0 +1,20 @@
+<!-- Get Position By ID -->
+<form id="getPositionByIdForm">
+  <label for="getPositionId">Position ID:</label>
+  <input type="text" id="getPositionId" required>
+  <button type="submit">Get Position</button>
+</form>
+<pre id="getPositionByIdResult"></pre>
+
+<script>
+    
+// Get Position By ID
+document.getElementById('getPositionByIdForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('getPositionId').value;
+  const res = await fetch(`/api/Position/${id}`);
+  const result = await res.json();
+  document.getElementById('getPositionByIdResult').innerText = JSON.stringify(result, null, 2);
+});
+
+</script>

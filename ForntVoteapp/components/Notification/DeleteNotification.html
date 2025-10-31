@@ -1,0 +1,16 @@
+<form id="deleteNotificationForm">
+  <label for="deleteNotificationId">Notification ID:</label>
+  <input type="text" id="deleteNotificationId" required>
+  <button type="submit">Delete Notification</button>
+</form>
+<pre id="deleteNotificationResult"></pre>
+
+<script>
+document.getElementById('deleteNotificationForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('deleteNotificationId').value;
+  const res = await fetch(`/api/Notification/${id}`, { method: 'DELETE' });
+  const result = await res.json();
+  document.getElementById('deleteNotificationResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

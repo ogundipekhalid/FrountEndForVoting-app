@@ -1,0 +1,42 @@
+<!-- Example HTML for Audit Log Submission -->
+<form id="auditLogForm">
+  <label for="action">Action:</label>
+  <input type="text" id="action" name="action" required><br>
+
+  <label for="userId">User ID:</label>
+  <input type="text" id="userId" name="userId" required><br>
+
+  <label for="timestamp">Timestamp:</label>
+  <input type="datetime-local" id="timestamp" name="timestamp" required><br>
+
+  <button type="submit">Submit Audit Log</button>
+</form>
+
+<div id="result"></div>
+
+<script>
+document.getElementById('auditLogForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const action = document.getElementById('action').value;
+  const userId = document.getElementById('userId').value;
+  const timestamp = document.getElementById('timestamp').value;
+
+  const data = {
+    action: action,
+    userId: userId,
+    timestamp: timestamp
+  };
+
+  const response = await fetch('/api/AuditLog', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify(data)
+  });
+
+  const result = await response.json();
+  document.getElementById('result').innerText = JSON.stringify(result, null, 2);
+});
+</script>

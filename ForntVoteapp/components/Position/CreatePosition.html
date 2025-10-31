@@ -1,0 +1,40 @@
+
+
+<h2>Create Position</h2>
+<form id="createPositionForm">
+  <label for="createName">Name:</label>
+  <input type="text" id="createName" name="name" required><br>
+  <label for="createDescription">Description:</label>
+  <input type="text" id="createDescription" name="" required><br>
+  <label for="createElectionId">Election ID:</label>
+  <input type="text" id="createElectionId" required><br>
+  <label for="createIsAvailable">Is Available:</label>
+  <input type="checkbox" id="createIsAvailable"><br>
+  <button type="submit">Create Position</button>
+</form>
+<pre id="createPositionResult"></pre>
+
+<script>
+
+
+// CREATE
+document.getElementById('createPositionForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  // Select each property using document.getElementById
+  const name = document.getElementById('name').value;
+  const description = document.getElementById('description').value;
+  const electionId = document.getElementById('electionId').value;
+  const isAvailable = document.getElementById('isAvailable').checked;
+
+  const data = { name, description, electionId, isAvailable };
+
+  const res = await fetch('/api/Position', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  document.getElementById('createPositionResult').innerText = JSON.stringify(result, null, 2);
+});
+
+</script>

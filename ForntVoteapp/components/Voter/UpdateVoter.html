@@ -1,0 +1,74 @@
+<!-- Get All Voters -->
+<h3>Get All Voters</h3>
+<button id="getAllVotersBtn">Fetch All Voters</button>
+<pre id="allVotersResult"></pre>
+
+<!-- Get Voters By IDs -->
+<h3>Get Voters By IDs</h3>
+<button id="getVotersByIdsBtn">Fetch Voters By IDs</button>
+<pre id="votersByIdsResult"></pre>
+
+<!-- Update Voter -->
+<h3>Update Voter</h3>
+<form id="updateVoterForm">
+  <label for="updateVoterId">Voter ID:</label>
+  <input type="text" id="updateVoterId" name="updateVoterId" required><br>
+  <label for="updateVoterName">Name:</label>
+  <input type="text" id="updateVoterName" name="updateVoterName" required><br>
+  <!-- Add more fields as needed for VoterUpdateDto -->
+  <button type="submit">Update Voter</button>
+</form>
+<pre id="updateVoterResult"></pre>
+
+<!-- Delete Voter -->
+<h3>Delete Voter</h3>
+<form id="deleteVoterForm">
+  <label for="deleteVoterId">Voter ID:</label>
+  <input type="text" id="deleteVoterId" name="deleteVoterId" required>
+  <button type="submit">Delete Voter</button>
+</form>
+<pre id="deleteVoterResult"></pre>
+
+<script>
+// Get All Voters
+document.getElementById('getAllVotersBtn').addEventListener('click', async function() {
+  const res = await fetch('/api/Voter');
+  const result = await res.json();
+  document.getElementById('allVotersResult').innerText = JSON.stringify(result, null, 2);
+});
+
+// Get Voters By IDs
+document.getElementById('getVotersByIdsBtn').addEventListener('click', async function() {
+  const res = await fetch('/api/Voter/by-ids');
+  const result = await res.json();
+  document.getElementById('votersByIdsResult').innerText = JSON.stringify(result, null, 2);
+});
+
+// Update Voter
+document.getElementById('updateVoterForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('updateVoterId').value;
+  const name = document.getElementById('updateVoterName').value;
+  // Add more fields as needed for VoterUpdateDto
+  const updateData = {
+    name: name
+    // Add more fields here
+  };
+  const res = await fetch(`/api/Voter/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(updateData)
+  });
+  const result = await res.json();
+  document.getElementById('updateVoterResult').innerText = JSON.stringify(result, null, 2);
+});
+
+// Delete Voter
+document.getElementById('deleteVoterForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('deleteVoterId').value;
+  const res = await fetch(`/api/Voter/${id}`, { method: 'DELETE' });
+  const result = await res.json();
+  document.getElementById('deleteVoterResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

@@ -1,0 +1,32 @@
+ <button id="getCandidatesBtn">Show All Candidates</button>
+<div id="candidatesList"></div>
+
+<script>
+document.getElementById('getCandidatesBtn').addEventListener('click', async function() {
+  const res = await fetch('/api/Candidate/all');
+  const result = await res.json();
+  if (result.status && result.data) {
+    let html = '<ul>';
+    result.data.forEach(c => {
+      html += `<li>
+        <strong>Name:</strong> ${c.name} <br>
+        <strong>Party:</strong> ${c.party} <br>
+        <strong>Position:</strong> ${c.positionName} <br>
+        <strong>Election:</strong> ${c.electionTitle} <br>
+        <strong>Vote Count:</strong> ${c.voteCount} <br>
+        <strong>ID:</strong> ${c.candidateId}
+        <button onclick="voteForCandidate('${c.candidateId}')">Vote</button>
+      </li><hr>`;
+    });
+    html += '</ul>';
+    document.getElementById('candidatesList').innerHTML = html;
+  } else {
+    document.getElementById('candidatesList').innerText = 'No candidates found.';
+  }
+});
+
+function voteForCandidate(candidateId) {
+  // Implement your voting logic here
+  alert('You voted for candidate: ' + candidateId);
+}
+</script> 

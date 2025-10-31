@@ -1,0 +1,16 @@
+<form id="deletePositionForm">
+  <label for="deletePositionId">Position ID:</label>
+  <input type="text" id="deletePositionId" required>
+  <button type="submit">Delete Position</button>
+</form>
+<pre id="deletePositionResult"></pre>
+
+<script>  
+document.getElementById('deletePositionForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('deletePositionId').value;
+  const res = await fetch(`/api/Position/${id}`, { method: 'DELETE' });
+  const result = await res.json();
+  document.getElementById('deletePositionResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

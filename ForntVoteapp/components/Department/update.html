@@ -1,0 +1,23 @@
+<form id="updateDepartmentForm">
+  <label for="updateDeptId">Department ID:</label>
+  <input type="text" id="updateDeptId" required><br>
+  <label for="updateDeptName">New Name:</label>
+  <input type="text" id="updateDeptName" required>
+  <button type="submit">Update Department</button>
+</form>
+<pre id="updateDepartmentResult"></pre>
+
+<script>
+document.getElementById('updateDepartmentForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('updateDeptId').value;
+  const data = { name: document.getElementById('updateDeptName').value };
+  const res = await fetch(`/api/Department/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  document.getElementById('updateDepartmentResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

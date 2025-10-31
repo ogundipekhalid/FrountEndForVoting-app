@@ -1,0 +1,20 @@
+<!-- VoteController API Demo -->
+
+
+<h2>Delete Vote By ID</h2>
+<form id="deleteVoteForm">
+  <label for="deleteVoteId">Vote ID:</label>
+  <input type="text" id="deleteVoteId" name="deleteVoteId" required>
+  <button type="submit">Delete Vote</button>
+</form>
+<pre id="deleteVoteResult"></pre>
+
+<script>
+document.getElementById('deleteVoteForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const voteId = document.getElementById('deleteVoteId').value;
+  const res = await fetch(`/api/Vote/${voteId}`, { method: 'DELETE' });
+  const result = await res.json();
+  document.getElementById('deleteVoteResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

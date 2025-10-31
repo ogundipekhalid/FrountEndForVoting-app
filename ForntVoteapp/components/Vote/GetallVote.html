@@ -1,0 +1,15 @@
+<h2>Get All Votes</h2>
+<button id="getAllVotesBtn">Fetch All Votes</button>
+<pre id="allVotesResult"></pre>
+
+<script>
+
+
+// Get All Votes
+document.getElementById('getAllVotesBtn').addEventListener('click', async function() {
+  const res = await fetch('/api/Vote');
+  const result = await res.json();
+  document.getElementById('allVotesResult').innerText = JSON.stringify(result, null, 2);
+});
+
+</script>

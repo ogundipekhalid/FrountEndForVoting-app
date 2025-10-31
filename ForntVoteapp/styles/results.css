@@ -1,0 +1,25 @@
+/* Results Component Styles */
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.results-title {
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 2rem;
+}
+
+.results-content {
+  text-align: center;
+  color: rgb(209, 213, 219);
+}
+
+.results-icon {
+  width: 4rem;
+  height: 4rem;
+  margin: 0 auto 1rem;
+  color: rgb(74, 222, 128);
+} 

@@ -1,0 +1,16 @@
+<form id="getNotificationByIdForm">
+  <label for="getNotificationId">Notification ID:</label>
+  <input type="text" id="getNotificationId" required>
+  <button type="submit">Get Notification</button>
+</form>
+<pre id="getNotificationByIdResult"></pre>
+
+<script>
+document.getElementById('getNotificationByIdForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('getNotificationId').value;
+  const res = await fetch(`/api/Notification/${id}`);
+  const result = await res.json();
+  document.getElementById('getNotificationByIdResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

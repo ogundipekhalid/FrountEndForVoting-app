@@ -1,0 +1,16 @@
+<form id="getDepartmentByIdForm">
+  <label for="getDeptId">Department ID:</label>
+  <input type="text" id="getDeptId" required>
+  <button type="submit">Get Department</button>
+</form>
+<pre id="getDepartmentByIdResult"></pre>
+
+<script>
+document.getElementById('getDepartmentByIdForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('getDeptId').value;
+  const res = await fetch(`/api/Department/${id}`);
+  const result = await res.json();
+  document.getElementById('getDepartmentByIdResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

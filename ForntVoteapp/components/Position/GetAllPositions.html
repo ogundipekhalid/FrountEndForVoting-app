@@ -1,0 +1,13 @@
+
+<!-- Get All Positions -->
+<button id="getAllPositionsBtn">Get All Positions</button>
+<pre id="allPositionsResult"></pre>
+
+<script>
+// GET ALL
+document.getElementById('getAllPositionsBtn').addEventListener('click', async function() {
+  const res = await fetch('/api/Position');
+  const result = await res.json();
+  document.getElementById('allPositionsResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

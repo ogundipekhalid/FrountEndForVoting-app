@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voter Registration - VoteSphere</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="forms.css">
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <header>
+        <div class="logo">VoteSphere</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#vote">Vote</a>
+            <a href="index.html#features">Features</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Register</a>
+                <div class="dropdown-menu">
+                    <a href="voter-registration.html">Voter</a>
+                    <a href="candidate-registration.html">Register as Candidate</a>
+                </div>
+            </div>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="registration-section">
+        <div class="form-container">
+            <h1>Voter Registration</h1>
+            <p>Join VoteSphere as a voter and participate in secure, transparent elections.</p>
+            
+            <form class="registration-form" id="voterForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="MatricNumber">Matric Number</label>
+                    <input type="text" id="matricNumber" name="matricNumber" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <!-- <div class="form-group">
+                    <label for="facialUpload">Facial Recognition Upload</label>
+                    <div class="upload-container">
+                        <input type="file" id="facialUpload" name="facialUpload" accept="image/*" required>
+                        <div class="upload-preview">
+                            <img id="facialPreview" src="#" alt="Preview" style="display: none;">
+                            <div class="upload-placeholder">
+                                <span>📷</span>
+                                <p>Click to upload your photo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" required>
+                        I agree to the Terms of Service and Privacy Policy
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">Register as Voter</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="index.js"></script>
+    <script src="forms.js"></script>
+</body>
+</html> 

@@ -1,0 +1,10 @@
+<button id="getAllDepartmentsBtn">Get All Departments</button>
+<pre id="allDepartmentsResult"></pre>
+
+<script>
+document.getElementById('getAllDepartmentsBtn').addEventListener('click', async function() {
+  const res = await fetch('/api/Department/all');
+  const result = await res.json();
+  document.getElementById('allDepartmentsResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

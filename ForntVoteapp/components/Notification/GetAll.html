@@ -1,0 +1,10 @@
+<button id="getAllNotificationsBtn">Get All Notifications</button>
+<pre id="allNotificationsResult"></pre>
+
+<script>
+document.getElementById('getAllNotificationsBtn').addEventListener('click', async function() {
+  const res = await fetch('/api/Notification');
+  const result = await res.json();
+  document.getElementById('allNotificationsResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

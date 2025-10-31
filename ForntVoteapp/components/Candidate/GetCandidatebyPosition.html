@@ -1,0 +1,15 @@
+<form id="getCandidatesByPositionForm">
+  <label for="positionIdForCandidates">Position ID:</label>
+  <input type="text" id="positionIdForCandidates" required>
+  <button type="submit">Get Candidates By Position</button>
+</form>
+<pre id="candidatesByPositionResult"></pre>
+<script>
+document.getElementById('getCandidatesByPositionForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('positionIdForCandidates').value;
+  const res = await fetch(`/api/Candidate/position/${id}`);
+  const result = await res.json();
+  document.getElementById('candidatesByPositionResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

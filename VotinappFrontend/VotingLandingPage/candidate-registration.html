@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Registration - VoteSphere</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="forms.css">
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <header>
+        <div class="logo">VoteSphere</div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="index.html#vote">Vote</a>
+            <a href="index.html#features">Features</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Register</a>
+                <div class="dropdown-menu">
+                    <a href="voter-registration.html">Voter</a>
+                    <a href="candidate-registration.html">Register as Candidate</a>
+                </div>
+            </div>
+            <a href="index.html#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="registration-section">
+        <div class="form-container">
+            <h1>Candidate Registration</h1>
+            <p>Register as a candidate and run for elections on the VoteSphere platform.</p>
+            
+            <form class="registration-form" id="candidateForm"  enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <!-- <input type="text"  name="Name" required> -->
+                     <input type="text" id="name" placeholder="Your Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <!-- <input type="email"  name="Email" required> -->
+                    <input type="email" id="email" placeholder="Your Email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="number" id="phone" placeholder="Your Phone Number" required>
+                    <!-- <input type="tel"  name="PhoneNumber" required> -->
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Your Password" required>
+                    <!-- <input type="password"  name="Password" required> -->
+                </div>
+
+                <div class="form-group">
+                    <label for="party">Political Party</label>
+                    <input type="text" id="party" placeholder="Your Political Party" required>
+                    <!-- <input type="text"  name="Party" required> -->
+                </div>
+
+                <div class="form-group">
+                    <label for="MatricNumber"> MatricNumber</label>
+                    <input type="text" id="matric-number" placeholder="Your Matric Number" required>
+                    <!-- <input type="text" name="MatricNumber" required> -->
+                </div>
+                <div class="form-group">
+                    <label for="Position"> Constituency Position</label>
+                    <select id="positionSelect" name="Position" required title="Constituency Position" placeholder="Select Position">
+                        <option value="" disabled selected>Select Position</option>
+                    </select>
+                </div>
+                 <div class="form-group">
+                    <!-- <label for="ElectionId">ElectionId</label> -->
+                    <input type="hidden"  name="ElectionId" />
+                </div>
+                <div class="form-group">
+                    <!-- <label for="VoteCount">ElectionId</label> -->
+                    <input type="hidden"  name="VoteCount" />
+                </div>
+                <div class="form-group">
+                    <label for="PositionId">PositionId</label>
+                    <input type="hidden" name="PositionId" required>
+                </div>
+                <div class="form-group">
+                    <label for="facialUpload">Facial Recognition Upload</label>
+                    <div class="upload-container">
+                        <input type="file" id="facialUpload" name="FaceImage" accept="image/*" required>
+                        <div class="upload-preview">
+                            <img id="facialPreview" src="#" alt="Preview" style="display: none;">
+                            <div class="upload-placeholder">
+                                <span>📷</span>
+                                <p>Click to upload your photo</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" required>
+                        I agree to the Terms of Service and Privacy Policy
+                    </label>
+                </div>
+
+                <button type="submit" class="submit-btn">Register as Candidate</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="index.js"></script>
+    <script src="forms.js"></script>
+    <script src="positionsDropdown.js"></script>
+    <script>
+        populatePositionDropdown('positionSelect');
+    </script>
+
+</body>
+</html> 

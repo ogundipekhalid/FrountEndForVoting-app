@@ -1,0 +1,44 @@
+<!-- Vote Creation Form -->
+<form id="createVoteForm">
+  <label for="voterId">Voter ID:</label>
+  <input type="text" id="voterId" name="voterId" required><br>
+
+  <label for="candidateId">Candidate ID:</label>
+  <input type="text" id="candidateId" name="candidateId" required><br>
+
+  <label for="electionId">Election ID:</label>
+  <input type="text" id="electionId" name="electionId" required><br>
+
+  <button type="submit">Submit Vote</button>
+</form>
+
+<div id="voteResult"></div>
+
+<script>
+document.getElementById('createVoteForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  // Collect form data
+  const voterId = document.getElementById('voterId').value;
+  const candidateId = document.getElementById('candidateId').value;
+  const electionId = document.getElementById('electionId').value;
+
+  // Build request payload
+  const voteData = {
+    voterId: voterId,
+    candidateId: candidateId,
+    electionId: electionId
+  };
+
+  // Send POST request to CreateVote endpoint
+  const response = await fetch('/api/Vote', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(voteData)
+  });
+
+  // Display result
+  const result = await response.json();
+  document.getElementById('voteResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

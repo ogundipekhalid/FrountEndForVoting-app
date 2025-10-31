@@ -1,0 +1,20 @@
+<form id="createDepartmentForm">
+  <label for="deptName">Department Name:</label>
+  <input type="text" id="deptName" required>
+  <button type="submit">Create Department</button>
+</form>
+<pre id="createDepartmentResult"></pre>
+
+<script>
+document.getElementById('createDepartmentForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const data = { name: document.getElementById('deptName').value };
+  const res = await fetch('/api/Department/create', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  document.getElementById('createDepartmentResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

@@ -1,0 +1,10 @@
+<button id="getAllElectionsBtn">Get All Elections</button>
+<pre id="allElectionsResult"></pre>
+
+<script>
+document.getElementById('getAllElectionsBtn').addEventListener('click', async function() {
+  const res = await fetch('/api/ElectionContoller');
+  const result = await res.json();
+  document.getElementById('allElectionsResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

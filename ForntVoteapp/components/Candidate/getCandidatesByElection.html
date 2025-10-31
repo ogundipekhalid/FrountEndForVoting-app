@@ -1,0 +1,16 @@
+<form id="getCandidatesByElectionForm">
+  <label for="electionIdForCandidates">Election ID:</label>
+  <input type="text" id="electionIdForCandidates" required>
+  <button type="submit">Get Candidates By Election</button>
+</form>
+<pre id="candidatesByElectionResult"></pre>
+
+<script>
+document.getElementById('getCandidatesByElectionForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('electionIdForCandidates').value;
+  const res = await fetch(`/api/Candidate/election/${id}`);
+  const result = await res.json();
+  document.getElementById('candidatesByElectionResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

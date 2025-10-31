@@ -1,0 +1,22 @@
+
+<h2>Get Vote By ID</h2>
+<form id="getVoteByIdForm">
+  <label for="getVoteId">Vote ID:</label>
+  <input type="text" id="getVoteId" name="getVoteId" required>
+  <button type="submit">Get Vote</button>
+</form>
+<pre id="getVoteByIdResult"></pre>
+
+
+<script>
+
+// Get Vote By ID
+document.getElementById('getVoteByIdForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const voteId = document.getElementById('getVoteId').value;
+  const res = await fetch(`/api/Vote/${voteId}`);
+  const result = await res.json();
+  document.getElementById('getVoteByIdResult').innerText = JSON.stringify(result, null, 2);
+});
+
+</script>

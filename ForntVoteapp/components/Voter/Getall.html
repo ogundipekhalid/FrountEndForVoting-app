@@ -1,0 +1,16 @@
+<!-- Get All Voters -->
+<h3>Get All Voters</h3>
+<button id="getAllVotersBtn">Fetch All Voters</button>
+<pre id="allVotersResult"></pre>
+
+<script>
+document.getElementById('getAllVotersBtn').addEventListener('click', async function() {
+  try {
+    const response = await fetch('/api/Voter');
+    const result = await response.json();
+    document.getElementById('allVotersResult').innerText = JSON.stringify(result, null, 2);
+  } catch (error) {
+    document.getElementById('allVotersResult').innerText = 'Error fetching voters: ' + error;
+  }
+});
+</script>

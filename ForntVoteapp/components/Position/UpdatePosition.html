@@ -1,0 +1,37 @@
+<!-- Update Position -->
+<form id="updatePositionForm">
+  <label for="updateId">Position ID:</label>
+  <input type="text" id="updateId" required><br>
+  <label for="updateName">Name:</label>
+  <input type="text" id="updateName" required><br>
+  <label for="updateDescription">Description:</label>
+  <input type="text" id="updateDescription" required><br>
+  <label for="updateElectionId">Election ID:</label>
+  <input type="text" id="updateElectionId" required><br>
+  <label for="updateIsAvailable">Is Available:</label>
+  <input type="checkbox" id="updateIsAvailable"><br>
+  <button type="submit">Update Position</button>
+</form>
+<pre id="updatePositionResult"></pre>
+
+
+<script>
+    // Update Position
+document.getElementById('updatePositionForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('updateId').value;
+  const data = {
+    name: document.getElementById('updateName').value,
+    description: document.getElementById('updateDescription').value,
+    electionId: document.getElementById('updateElectionId').value,
+    isAvailable: document.getElementById('updateIsAvailable').checked
+  };
+  const res = await fetch(`/api/Position/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  document.getElementById('updatePositionResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

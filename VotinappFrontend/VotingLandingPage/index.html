@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoteSphere - Secure Voting App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <header>
+        <div class="logo">VoteSphere</div>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#vote">Vote</a>
+            <a href="#features">Features</a>
+            <div class="dropdown">
+                <a href="#" class="dropdown-toggle">Register</a>
+                <div class="dropdown-menu">
+                    <a href="voter-registration.html">Voter</a>
+                    <a href="candidate-registration.html">Register as Candidate</a>
+                </div>
+            </div>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>Your Voice Matters with VoteSphere</h1>
+        <p>Secure, transparent, and user-friendly voting platform. Cast your vote with confidence and be part of the change.</p>
+        <button href="candidate-registration.html" class="cta-button" onclick="window.location.href='candidate-registration.html'">Join the Vote Now</button>
+    </section>
+
+    <section id="vote" class="vote">
+        <h1>Cast Your Vote Securely</h1>
+        <p>Participate in elections with ease. Our platform ensures your vote is encrypted, verified, and counted accurately.</p>
+        <button href="candidate-registration.html"  class="cta-button">Start Voting</button>
+    </section>
+
+    <section id="features" class="features">
+        <h1>Why Choose VoteSphere?</h1>
+        <p>Discover the features that make our voting app the best choice for secure and transparent elections.</p>
+        <div class="features-grid">
+            <div class="feature-card">
+                <h3>End-to-End Encryption</h3>
+                <p>Your vote is protected with industry-leading encryption, ensuring privacy and security.</p>
+            </div> 
+            <div class="feature-card">
+                <h3>Real-Time Results</h3>
+                <p>Track election results as they happen with our transparent and auditable system.</p>
+            </div>
+            <div class="feature-card">
+                <h3>User-Friendly Interface</h3>
+                <p>Vote from any device with our intuitive and accessible platform.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Blockchain Verification</h3>
+                <p>Every vote is recorded on a secure blockchain for tamper-proof verification.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="register" class="register">
+        <h1>Create Your Account</h1>
+        <p>Sign up to start voting securely and access all VoteSphere features.</p>
+        <!-- <div class="register-form">
+            <input type="text" placeholder="Full Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <input type="password" placeholder="Password" required>
+            <label>
+                <input type="checkbox" required>
+                I agree to the Terms of Service and Privacy Policy
+            </label>
+            <button class="cta-button">Register Now</button>
+        </div> -->
+    </section>
+
+    <section id="login" class="login">
+        <h1>Login to Your Account</h1>
+        <p>Already have an account? Click below to sign in and participate in secure voting.</p>
+        <button class="cta-button" onclick="window.location.href='login.html'">Go to Login</button>
+    </section>
+
+    <section id="contact" class="contact">
+        <h1>Get in Touch</h1>
+        <p>Have questions or need support? Reach out to our team, and we’ll get back to you promptly.</p>
+        <div class="contact-form">
+            <input type="text" id="contact-name" placeholder="Your Name" required>
+            <input type="email" id="contact-email" placeholder="Your Email" required>
+            <textarea id="contact-message" placeholder="Your Message" required></textarea>
+            <button class="cta-button" id="contact-send">Send Message</button>
+        </div>
+    </section>
+    <script>
+    document.getElementById('contact-send').addEventListener('click', function() {
+        const name = document.getElementById('contact-name').value.trim();
+        const email = document.getElementById('contact-email').value.trim();
+        const message = document.getElementById('contact-message').value.trim();
+
+        if (!name || !email || !message) {
+            alert('Please fill in all fields.');
+            return;
+        }
+
+        // Replace with your developer email
+        const developerEmail = 'ogundipekhailid265@gmail.com.com';
+        const subject = encodeURIComponent('Contact Form Submission from ' + name);
+        const body = encodeURIComponent(
+            'Name: ' + name + '\n' +
+            'Email: ' + email + '\n' +
+            'Message:\n' + message
+        );
+
+        window.location.href = `mailto:${developerEmail}?subject=${subject}&body=${body}`;
+    });
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>

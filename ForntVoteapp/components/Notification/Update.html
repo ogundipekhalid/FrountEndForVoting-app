@@ -1,0 +1,31 @@
+<form id="updateNotificationForm">
+  <label for="updateId">Notification ID:</label>
+  <input type="text" id="updateId" required><br>
+  <label for="updateTitle">Title:</label>
+  <input type="text" id="updateTitle" required><br>
+  <label for="updateMessage">Message:</label>
+  <input type="text" id="updateMessage" required><br>
+  <label for="updateUserId">User ID:</label>
+  <input type="text" id="updateUserId" required><br>
+  <button type="submit">Update Notification</button>
+</form>
+<pre id="updateNotificationResult"></pre>
+
+<script>
+document.getElementById('updateNotificationForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('updateId').value;
+  const data = {
+    title: document.getElementById('updateTitle').value,
+    message: document.getElementById('updateMessage').value,
+    userId: document.getElementById('updateUserId').value
+  };
+  const res = await fetch(`/api/Notification/${id}`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(data)
+  });
+  const result = await res.json();
+  document.getElementById('updateNotificationResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

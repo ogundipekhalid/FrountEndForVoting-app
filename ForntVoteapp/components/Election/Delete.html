@@ -1,0 +1,16 @@
+<form id="deleteElectionForm">
+  <label for="deleteElectionId">Election ID:</label>
+  <input type="text" id="deleteElectionId" required>
+  <button type="submit">Delete Election</button>
+</form>
+<pre id="deleteElectionResult"></pre>
+
+<script>
+document.getElementById('deleteElectionForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const id = document.getElementById('deleteElectionId').value;
+  const res = await fetch(`/api/ElectionContoller/${id}`, { method: 'DELETE' });
+  const result = await res.json();
+  document.getElementById('deleteElectionResult').innerText = JSON.stringify(result, null, 2);
+});
+</script>

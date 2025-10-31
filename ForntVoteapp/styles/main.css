@@ -1,0 +1,674 @@
+/* Main CSS - Global Styles and Animations */
+
+/* Import component styles */
+@import url('./sidebar.css');
+@import url('./homepage.css');
+@import url('./profile.css');
+@import url('./polls.css');
+@import url('./results.css');
+@import url('./settings.css');
+
+/* Global Reset and Base Styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+*,
+*::before,
+*::after {
+  transition-property: color, background-color, border-color, transform, opacity;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.3s;
+}
+
+html {
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", Segoe UI Symbol, "Noto Color Emoji";
+  font-feature-settings: normal;
+  font-variation-settings: normal;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  line-height: inherit;
+  background: linear-gradient(to bottom right, rgb(17, 24, 39), rgb(0, 0, 0), rgb(20, 83, 45));
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Main Layout */
+.main-container {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.main-content {
+  margin-left: 16rem;
+  padding: 2rem;
+  position: relative;
+  z-index: 5;
+  transition: margin-left 0.3s ease;
+}
+
+/* Adjust main content when sidebar is collapsed */
+.sidebar.collapsed ~ .main-content {
+  margin-left: 4rem;
+}
+
+.content-wrapper {
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+/* Floating Cubes Animation */
+.cube-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+}
+
+.floating-cube {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(45deg, rgba(34, 197, 94, 0.1), rgba(34, 197, 94, 0.3));
+  border: 1px solid rgba(34, 197, 94, 0.2);
+  transform-style: preserve-3d;
+  animation: float 8s ease-in-out infinite;
+}
+
+.floating-cube:before {
+  content: "";
+  position: absolute;
+  top: -20px;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(45deg, rgba(34, 197, 94, 0.05), rgba(34, 197, 94, 0.15));
+  border: 1px solid rgba(34, 197, 94, 0.1);
+  transform: rotateX(90deg) translateZ(20px);
+}
+
+.floating-cube:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -20px;
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(45deg, rgba(34, 197, 94, 0.05), rgba(34, 197, 94, 0.15));
+  border: 1px solid rgba(34, 197, 94, 0.1);
+  transform: rotateY(90deg) translateZ(20px);
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotateX(0) rotateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-20px) rotateX(90deg) rotateY(45deg) rotate(45deg);
+  }
+  50% {
+    transform: translateY(-40px) rotateX(180deg) rotateY(90deg) rotate(90deg);
+  }
+  75% {
+    transform: translateY(-20px) rotateX(270deg) rotateY(135deg) rotate(135deg);
+  }
+}
+
+.cube-1 {
+  animation: float 10s ease-in-out infinite;
+  animation-delay: 0s;
+}
+
+.cube-2 {
+  animation: float 12s ease-in-out infinite reverse;
+  animation-delay: 1s;
+}
+
+.cube-3 {
+  animation: float 9s ease-in-out infinite;
+  animation-delay: 2s;
+}
+
+.cube-4 {
+  animation: float 11s ease-in-out infinite reverse;
+  animation-delay: 3s;
+}
+
+.cube-5 {
+  animation: float 8s ease-in-out infinite;
+  animation-delay: 4s;
+}
+
+.cube-6 {
+  animation: float 13s ease-in-out infinite reverse;
+  animation-delay: 5s;
+}
+
+/* Utility Classes */
+.text-white {
+  color: rgb(255, 255, 255);
+}
+
+.text-gray-300 {
+  color: rgb(209, 213, 219);
+}
+
+.text-gray-400 {
+  color: rgb(156, 163, 175);
+}
+
+.text-green-400 {
+  color: rgb(74, 222, 128);
+}
+
+.text-red-400 {
+  color: rgb(248, 113, 113);
+}
+
+.bg-green-500 {
+  background-color: rgb(34, 197, 94);
+}
+
+.bg-green-500\/10 {
+  background-color: rgba(34, 197, 94, 0.1);
+}
+
+.bg-green-500\/20 {
+  background-color: rgba(34, 197, 94, 0.2);
+}
+
+.bg-black\/20 {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+
+.bg-black\/30 {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.border-green-500\/20 {
+  border-color: rgba(34, 197, 94, 0.2);
+}
+
+.border-green-500\/30 {
+  border-color: rgba(34, 197, 94, 0.3);
+}
+
+.border-green-500\/40 {
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+.rounded-lg {
+  border-radius: 0.5rem;
+}
+
+.rounded-xl {
+  border-radius: 0.75rem;
+}
+
+.rounded-2xl {
+  border-radius: 1rem;
+}
+
+.backdrop-blur-lg {
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.transition-all {
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.15s;
+}
+
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 0.15s;
+}
+
+.duration-300 {
+  transition-duration: 0.3s;
+}
+
+/* Grid and Flexbox Utilities */
+.grid {
+  display: grid;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.flex {
+  display: flex;
+}
+
+.items-center {
+  align-items: center;
+}
+
+.justify-center {
+  justify-content: center;
+}
+
+.justify-between {
+  justify-content: space-between;
+}
+
+.gap-2 {
+  gap: 0.5rem;
+}
+
+.gap-6 {
+  gap: 1.5rem;
+}
+
+.gap-8 {
+  gap: 2rem;
+}
+
+.space-x-3 > * + * {
+  margin-left: 0.75rem;
+}
+
+.space-y-3 > * + * {
+  margin-top: 0.75rem;
+}
+
+.space-y-4 > * + * {
+  margin-top: 1rem;
+}
+
+.space-y-8 > * + * {
+  margin-top: 2rem;
+}
+
+/* Typography */
+.text-2xl {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.text-3xl {
+  font-size: 1.875rem;
+  line-height: 2.25rem;
+}
+
+.text-4xl {
+  font-size: 2.25rem;
+  line-height: 2.5rem;
+}
+
+.text-lg {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+
+.text-xl {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+.text-sm {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.text-xs {
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+
+.font-bold {
+  font-weight: 700;
+}
+
+.font-semibold {
+  font-weight: 600;
+}
+
+.font-medium {
+  font-weight: 500;
+}
+
+.font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Spacing */
+.p-2 {
+  padding: 0.5rem;
+}
+
+.p-3 {
+  padding: 0.75rem;
+}
+
+.p-4 {
+  padding: 1rem;
+}
+
+.p-6 {
+  padding: 1.5rem;
+}
+
+.p-8 {
+  padding: 2rem;
+}
+
+.px-4 {
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.px-8 {
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.py-3 {
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.mb-2 {
+  margin-bottom: 0.5rem;
+}
+
+.mb-3 {
+  margin-bottom: 0.75rem;
+}
+
+.mb-4 {
+  margin-bottom: 1rem;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem;
+}
+
+.mb-8 {
+  margin-bottom: 2rem;
+}
+
+.mb-12 {
+  margin-bottom: 3rem;
+}
+
+.ml-64 {
+  margin-left: 16rem;
+}
+
+.mr-2 {
+  margin-right: 0.5rem;
+}
+
+.mr-3 {
+  margin-right: 0.75rem;
+}
+
+/* Sizing */
+.w-4 {
+  width: 1rem;
+}
+
+.w-5 {
+  width: 1.25rem;
+}
+
+.w-6 {
+  width: 1.5rem;
+}
+
+.w-12 {
+  width: 3rem;
+}
+
+.w-16 {
+  width: 4rem;
+}
+
+.w-24 {
+  width: 6rem;
+}
+
+.w-64 {
+  width: 16rem;
+}
+
+.w-full {
+  width: 100%;
+}
+
+.h-4 {
+  height: 1rem;
+}
+
+.h-5 {
+  height: 1.25rem;
+}
+
+.h-6 {
+  height: 1.5rem;
+}
+
+.h-12 {
+  height: 3rem;
+}
+
+.h-16 {
+  height: 4rem;
+}
+
+.h-24 {
+  height: 6rem;
+}
+
+.h-full {
+  height: 100%;
+}
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.max-w-6xl {
+  max-width: 72rem;
+}
+
+/* Interactive States */
+.hover\:bg-green-500\/10:hover {
+  background-color: rgba(34, 197, 94, 0.1);
+}
+
+.hover\:bg-green-500\/20:hover {
+  background-color: rgba(34, 197, 94, 0.2);
+}
+
+.hover\:bg-green-600:hover {
+  background-color: rgb(22, 163, 74);
+}
+
+.hover\:text-green-400:hover {
+  color: rgb(74, 222, 128);
+}
+
+.hover\:border-green-500\/40:hover {
+  border-color: rgba(34, 197, 94, 0.4);
+}
+
+/* Cursor */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.cursor-not-allowed {
+  cursor: not-allowed;
+}
+
+/* Opacity */
+.opacity-50 {
+  opacity: 0.5;
+}
+
+/* Z-index */
+.z-5 {
+  z-index: 5;
+}
+
+.z-10 {
+  z-index: 10;
+}
+
+.z-20 {
+  z-index: 20;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .floating-cube {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .floating-cube:before,
+  .floating-cube:after {
+    width: 20px;
+    height: 20px;
+  }
+  
+  .floating-cube:before {
+    top: -10px;
+    transform: rotateX(90deg) translateZ(10px);
+  }
+  
+  .floating-cube:after {
+    left: -10px;
+    transform: rotateY(90deg) translateZ(10px);
+  }
+  
+  .main-content {
+    margin-left: 0;
+    padding: 1rem;
+  }
+  
+  /* Mobile sidebar behavior */
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+  
+  /* Hide mobile menu toggle on desktop */
+  .md\:hidden {
+    display: block;
+  }
+}
+
+/* Desktop styles - ensure sidebar is always visible */
+@media (min-width: 769px) {
+  .sidebar {
+    transform: translateX(0) !important;
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    height: 100% !important;
+    width: 16rem !important;
+    z-index: 10 !important;
+  }
+  
+  .md\:hidden {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  
+  .md\:grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.1);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(34, 197, 94, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 197, 94, 0.5);
+}
+
+/* Focus States */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid rgb(34, 197, 94);
+  outline-offset: 2px;
+}
+
+/* Animation for expired text */
+.text-red-400 {
+  animation: expiredBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes expiredBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* Pulse animation */
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+.pulse {
+  animation: pulse 2s ease-in-out infinite;
+} 
